@@ -1,11 +1,12 @@
 export const MAX_FILES=1,MAX_LINES=50,MAX_ATTEMPTS=2,MAX_ISSUES=10;
 export const FORBIDDEN=['auth','payment','dependency'];
-export const SAFE_RULES:Set<string>=new Set(['unused-imports','unused-variables','empty-catch','duplicated-branches','needless-complexity','var-instead-of-const']);
+export const SAFE_RULES:Set<string>=new Set(['S1128','S1481','S1854','S1172','S1871','S1066','S3504','S2486','S3776']);
+export function ruleSuffix(r:string):string{const i=r.indexOf(':');return i<0?r:r.slice(i+1);}
 export function classify(i:{component:string;rule:string;title?:string;type?:string;tags?:string[]}):string{
  const t=[i.component,i.rule,i.title,...(i.tags??[])].join(' ').toLowerCase();
  if(FORBIDDEN.some(f=>t.includes(f)))return 'needs-human';
  if(i.type==='VULNERABILITY')return 'needs-human';
- if((i.type==='CODE_SMELL'||i.type==='BUG')&&SAFE_RULES.has(i.rule))return 'fixable';
+ if((i.type==='CODE_SMELL'||i.type==='BUG')&&SAFE_RULES.has(ruleSuffix(i.rule)))return 'fixable';
  return 'excluded';
 }
 export function limits(d:{files:number;linesAdded:number;linesRemoved:number},mf=MAX_FILES,ml=MAX_LINES):{ok:boolean;violations:string[]}{

@@ -4,7 +4,7 @@ import {extractJson,isValidLlmSchema,rankIssuesWithLlm} from '../src/llm.js';
 import type {LlmSchema} from '../src/llm.js';
 describe('sonar',()=>{
  it('searches open issues',async()=>{
-  const f=async()=>({ok:true,status:200,json:async()=>({issues:[{key:'A1',rule:'r',title:'t',component:'p:src/a.ts',type:'CODE_SMELL',severity:'MAJOR'}],total:1})});
+  const f=async()=>({ok:true,status:200,json:async()=>({issues:[{key:'A1',rule:'typescript:S1128',title:'t',component:'p:src/a.ts',type:'CODE_SMELL',severity:'MAJOR'}],total:1})});
   const c=createSonarClient({baseUrl:'http://x',projectKey:'p',token:'t'},f as any);
   const r=await c.searchOpenIssues();
   expect(r.ok).toBe(true);

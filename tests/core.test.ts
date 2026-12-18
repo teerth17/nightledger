@@ -4,23 +4,23 @@ import {createLedger,readLedger,hasCompletedLedger} from '../src/ledger.js';
 import {generateMorningReport} from '../src/report.js';
 import type {LedgerEntry} from '../src/types.js';
 function entry(over:Partial<LedgerEntry>):LedgerEntry{
- return{timestamp:'2026-01-01T00:00:00.000Z',issueKey:'A1',rule:'ts:S1',file:'src/a.ts',claim:'c',branch:null,diff:null,testsBefore:null,testsAfter:null,sonarBefore:{open:0,total:0},sonarAfter:{open:0,total:0},gateBefore:null,gateAfter:null,decision:'fixed',attempts:0,durationMs:0,idempotencyKey:'k1',...over};
+ return{timestamp:'2026-01-01T00:00:00.000Z',issueKey:'A1',rule:'typescript:S1',file:'src/a.ts',claim:'c',branch:null,diff:null,testsBefore:null,testsAfter:null,sonarBefore:{open:0,total:0},sonarAfter:{open:0,total:0},gateBefore:null,gateAfter:null,decision:'fixed',attempts:0,durationMs:0,idempotencyKey:'k1',...over};
 }
 describe('guardrails',()=>{
  it('classifies fixable',()=>{
-  expect(classify({component:'proj:src/a.ts',rule:'unused-imports',type:'CODE_SMELL'})).toBe('fixable');
+  expect(classify({component:'proj:src/a.ts',rule:'typescript:S1128',type:'CODE_SMELL'})).toBe('fixable');
  });
  it('classifies BUG with safe rule as fixable',()=>{
-  expect(classify({component:'proj:src/a.ts',rule:'unused-imports',type:'BUG'})).toBe('fixable');
+  expect(classify({component:'proj:src/a.ts',rule:'typescript:S1128',type:'BUG'})).toBe('fixable');
  });
  it('classifies needs-human for auth',()=>{
-  expect(classify({component:'proj:src/auth/login.ts',rule:'unused-imports',type:'CODE_SMELL'})).toBe('needs-human');
+  expect(classify({component:'proj:src/auth/login.ts',rule:'typescript:S1128',type:'CODE_SMELL'})).toBe('needs-human');
  });
  it('classifies needs-human for VULNERABILITY',()=>{
-  expect(classify({component:'proj:src/a.ts',rule:'unused-imports',type:'VULNERABILITY'})).toBe('needs-human');
+  expect(classify({component:'proj:src/a.ts',rule:'typescript:S1128',type:'VULNERABILITY'})).toBe('needs-human');
  });
  it('classifies excluded for unknown rule',()=>{
-  expect(classify({component:'proj:src/a.ts',rule:'ts:S1',type:'CODE_SMELL'})).toBe('excluded');
+  expect(classify({component:'proj:src/a.ts',rule:'typescript:S1',type:'CODE_SMELL'})).toBe('excluded');
  });
  it('limits allow/deny',()=>{
   expect(limits({files:1,linesAdded:10,linesRemoved:5}).ok).toBe(true);
@@ -37,7 +37,7 @@ describe('guardrails',()=>{
   expect(withinBudget(11)).toBe(false);
  });
  it('safety aggregates reasons',()=>{
-  const s=safety({component:'proj:src/auth/a.ts',rule:'ts:S1',type:'CODE_SMELL'},{files:5,linesAdded:1,linesRemoved:1});
+  const s=safety({component:'proj:src/auth/a.ts',rule:'typescript:S1',type:'CODE_SMELL'},{files:5,linesAdded:1,linesRemoved:1});
   expect(s.allowed).toBe(false);
   expect(s.reasons.length).toBeGreaterThan(0);
  });
