@@ -1,6 +1,6 @@
 export const MAX_FILES=1,MAX_LINES=50,MAX_ATTEMPTS=2,MAX_ISSUES=10;
 export const FORBIDDEN=['auth','payment','dependency'];
-export const SAFE_RULES:Set<string>=new Set(['S1128','S1481','S1854','S1172','S1871','S1066','S3504','S2486','S3776']);
+export const SAFE_RULES:Set<string>=new Set(['S1128','S1481','S1854','S1172','S1871','S1066','S3504','S2486','S3776','S3516','S3923']);
 export function ruleSuffix(r:string):string{const i=r.indexOf(':');return i<0?r:r.slice(i+1);}
 export function classify(i:{component:string;rule:string;title?:string;type?:string;tags?:string[]}):string{
  const t=[i.component,i.rule,i.title,...(i.tags??[])].join(' ').toLowerCase();
