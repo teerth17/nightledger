@@ -7,38 +7,24 @@ function entry(over:Partial<LedgerEntry>):LedgerEntry{
  return{timestamp:'2026-01-01T00:00:00.000Z',issueKey:'A1',rule:'typescript:S1',file:'src/a.ts',claim:'c',branch:null,diff:null,testsBefore:null,testsAfter:null,sonarBefore:{open:0,total:0},sonarAfter:{open:0,total:0},gateBefore:null,gateAfter:null,decision:'fixed',attempts:0,durationMs:0,idempotencyKey:'k1',...over};
 }
 describe('guardrails',()=>{
- it('classifies fixable',()=>{
-  expect(classify({component:'proj:src/a.ts',rule:'typescript:S1128',type:'CODE_SMELL'})).toBe('fixable');
- });
- it('classifies S3516 (always returns same value) as fixable',()=>{
-  expect(classify({component:'proj:src/a.ts',rule:'typescript:S3516',type:'CODE_SMELL'})).toBe('fixable');
- });
- it('classifies S3923 (identical branches) as fixable',()=>{
-  expect(classify({component:'proj:src/a.ts',rule:'typescript:S3923',type:'CODE_SMELL'})).toBe('fixable');
- });
- it('classifies S3516 as fixable with realistic API payload',()=>{
-  expect(classify({component:'proj:src/api/routes.ts',rule:'typescript:S3516',type:'CODE_SMELL',title:'function is always returning the same value'})).toBe('fixable');
- });
- it('classifies S3923 as fixable with realistic API payload',()=>{
-  expect(classify({component:'proj:src/api/utils.ts',rule:'typescript:S3923',type:'BUG',title:'branches are identical'})).toBe('fixable');
- });
- it('classifies S3516 under auth path as needs-human',()=>{
-  expect(classify({component:'proj:src/auth/login.ts',rule:'typescript:S3516',type:'CODE_SMELL'})).toBe('needs-human');
- });
- it('classifies S3923 under payment path as needs-human',()=>{
-  expect(classify({component:'proj:src/payment/invoice.ts',rule:'typescript:S3923',type:'BUG'})).toBe('needs-human');
- });
- it('classifies BUG with safe rule as fixable',()=>{
-  expect(classify({component:'proj:src/a.ts',rule:'typescript:S1128',type:'BUG'})).toBe('fixable');
- });
- it('classifies needs-human for auth',()=>{
-  expect(classify({component:'proj:src/auth/login.ts',rule:'typescript:S1128',type:'CODE_SMELL'})).toBe('needs-human');
- });
- it('classifies needs-human for VULNERABILITY',()=>{
-  expect(classify({component:'proj:src/a.ts',rule:'typescript:S1128',type:'VULNERABILITY'})).toBe('needs-human');
- });
- it('classifies excluded for unknown rule',()=>{
-  expect(classify({component:'proj:src/a.ts',rule:'typescript:S1',type:'CODE_SMELL'})).toBe('excluded');
+ function mkIssue(rule:string,component:string,type:string,title?:string){return{component,rule,type,...(title?{title}:{})};}
+ const classifyCases=[
+  {input:mkIssue('typescript:S1128','proj:src/a.ts','CODE_SMELL'),expected:'fixable'},
+  {input:mkIssue('typescript:S3516','proj:src/a.ts','CODE_SMELL'),expected:'fixable'},
+  {input:mkIssue('typescript:S3923','proj:src/a.ts','CODE_SMELL'),expected:'fixable'},
+  {input:mkIssue('typescript:S3516','proj:src/api/routes.ts','CODE_SMELL','function is always returning the same value'),expected:'fixable'},
+  {input:mkIssue('typescript:S3923','proj:src/api/utils.ts','BUG','branches are identical'),expected:'fixable'},
+  {input:mkIssue('typescript:S3516','proj:src/auth/login.ts','CODE_SMELL'),expected:'needs-human'},
+  {input:mkIssue('typescript:S3923','proj:src/payment/invoice.ts','BUG'),expected:'needs-human'},
+  {input:mkIssue('typescript:S1128','proj:src/a.ts','BUG'),expected:'fixable'},
+  {input:mkIssue('typescript:S1128','proj:src/auth/login.ts','CODE_SMELL'),expected:'needs-human'},
+  {input:mkIssue('typescript:S1128','proj:src/a.ts','VULNERABILITY'),expected:'needs-human'},
+  {input:mkIssue('typescript:S1','proj:src/a.ts','CODE_SMELL'),expected:'excluded'}
+ ];
+ it('classifies cases',()=>{
+  for(const c of classifyCases){
+   expect(classify(c.input)).toBe(c.expected);
+  }
  });
  it('limits allow/deny',()=>{
   expect(limits({files:1,linesAdded:10,linesRemoved:5}).ok).toBe(true);

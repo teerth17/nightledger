@@ -1,11 +1,15 @@
 import {spawn} from 'node:child_process';
 import type {GitRunner, TirionRunner} from './agents/fixer.js';
+import type {PrOpenInput, PrOpenResult, SonarIssue} from './types.js';
 
 export interface CmdResult{ok:boolean;code:number|null;stdout:string;stderr:string}
 
-function runCmd(cmd:string,args:string[],opts:{cwd?:string;timeoutMs?:number}={}):Promise<CmdResult>{
+export function runCmd(cmd:string,args:string[],opts:{cwd?:string;timeoutMs?:number}={}):Promise<CmdResult>{
+  const spawnOpts: {cwd?:string;timeout?:number}={};
+  if(opts.cwd!==undefined)spawnOpts.cwd=opts.cwd;
+  if(opts.timeoutMs!==undefined)spawnOpts.timeout=opts.timeoutMs;
   return new Promise((resolve)=>{
-    const child=spawn(cmd,args,opts.cwd?{cwd:opts.cwd}:{...(opts.timeoutMs?{timeout:opts.timeoutMs}:{})});
+    const child=spawn(cmd,args,spawnOpts);
     let stdout='';let stderr='';
     child.stdout.on('data',(d)=>{stdout+=String(d);});
     child.stderr.on('data',(d)=>{stderr+=String(d);});
@@ -17,7 +21,7 @@ function runCmd(cmd:string,args:string[],opts:{cwd?:string;timeoutMs?:number}={}
 export function createGitRunner():GitRunner{
   return{
     async createBranch(repoPath,branch){
-      const r=await runCmd('git',['-C',repoPath,'checkout','-b',branch]);
+      const r=await runCmd('git',['-C',repoPath,'checkout','-B',branch,'main']);
       return r.ok?{ok:true}:{ok:false,error:r.stderr.trim()};
     },
     async diffStats(repoPath){
@@ -29,6 +33,17 @@ export function createGitRunner():GitRunner{
         if(m){files++;linesAdded+=Number(m[1]);linesRemoved+=Number(m[2]);}
       }
       return{files,linesAdded,linesRemoved};
+    },
+    async commit(repoPath,issueKey,rule){
+      const a=await runCmd('git',['-C',repoPath,'add','-A']);
+      if(!a.ok)return{ok:false,error:a.stderr.trim()};
+      const c=await runCmd('git',['-C',repoPath,'commit','-m','NightLedger fix: '+issueKey+' ('+rule+')']);
+      if(!c.ok)return{ok:false,error:c.stderr.trim()};
+      return{ok:true};
+    },
+    async checkoutMain(repoPath){
+      const r=await runCmd('git',['-C',repoPath,'checkout','main']);
+      return r.ok?{ok:true}:{ok:false,error:r.stderr.trim()};
     }
   };
 }
@@ -40,18 +55,33 @@ export function createTestRunner():(repoPath:string)=>Promise<{ok:boolean;output
   };
 }
 
-export function createPrOpener():(branch:string)=>Promise<{ok:boolean;error?:string}>{
-  return async (branch)=>{
-    const r=await runCmd('gh',['pr','create','--base','main','--head',branch]);
-    if(r.ok)return{ok:true};
-    return{ok:false,error:r.stderr.trim()||('gh exited with code '+(r.code??null))};
-  };
+export function prFileOf(issue:SonarIssue):string{return issue.component.split(':').pop()??issue.component}
+export function prTitleFor(issue:SonarIssue):string{return 'NightLedger fix: '+issue.rule+' in '+prFileOf(issue)}
+export function prBodyFor(input:PrOpenInput):string{
+ return 'Issue: '+input.issue.key+'\nRule: '+input.issue.rule+'\nFile: '+prFileOf(input.issue)+'\nTests passed: '+(input.testsPassed?'yes':'no')+'\n'+input.ledgerNote;
+}
+export function prCreateArgs(input:PrOpenInput):string[]{
+ return ['pr','create','--base','main','--head',input.branch,'--title',prTitleFor(input.issue),'--body',prBodyFor(input)];
+}
+export function pushBranchArgs(repoPath:string,branch:string):string[]{return ['-C',repoPath,'push','-u','origin',branch];}
+export function parsePrUrl(stdout:string):string{
+ const lines=stdout.split('\n').map((l)=>l.trim()).filter((l)=>l.length>0);
+ return lines.length>0?lines[lines.length-1]:'';
+}
+export function createPrOpener(repoPath:string):(input:PrOpenInput)=>Promise<PrOpenResult>{
+ return async (input)=>{
+  const p=await runCmd('git',pushBranchArgs(repoPath,input.branch));
+  if(!p.ok)return{ok:false,error:p.stderr.trim()||('git exited with code '+(p.code??null))};
+  const r=await runCmd('gh',prCreateArgs(input),{cwd:repoPath});
+  if(!r.ok)return{ok:false,error:r.stderr.trim()||('gh exited with code '+(r.code??null))};
+  return{ok:true,prUrl:parsePrUrl(r.stdout)};
+ };
 }
 
 export function createTirionRunner():TirionRunner{
   return{
-    async run(prompt,timeoutMs){
-      const r=await runCmd('tirion',['--prompt',prompt],{timeoutMs});
+    async run(prompt,timeoutMs,repoPath?){
+      const r=await runCmd('tirion',['--prompt',prompt,'--access','workspace'],{cwd:repoPath,timeoutMs});
       return{ok:r.ok,output:r.stdout};
     }
   };

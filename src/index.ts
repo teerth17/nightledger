@@ -28,7 +28,7 @@ export async function main(): Promise<void> {
     git: createGitRunner(),
     tirion: createTirionRunner(),
     testRunner: createTestRunner(),
-    openPr: createPrOpener(),
+    openPr: createPrOpener(repoPath),
     ledgerPath, reportPath, log
   });
   log('night shift finished: ' + result.entries + ' entries');

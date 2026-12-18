@@ -1,7 +1,7 @@
 import {limits,safety} from '../guardrails.js';
 import type {DiffStats,SonarIssue} from '../types.js';
-export interface TirionRunner{run(prompt:string,timeoutMs:number):Promise<{ok:boolean;output:string}>}
-export interface GitRunner{createBranch(repoPath:string,branch:string):Promise<{ok:boolean;error?:string}>;diffStats(repoPath:string):Promise<DiffStats|null>}
+export interface TirionRunner{run(prompt:string,timeoutMs:number,repoPath?:string):Promise<{ok:boolean;output:string}>}
+export interface GitRunner{createBranch(repoPath:string,branch:string):Promise<{ok:boolean;error?:string}>;diffStats(repoPath:string):Promise<DiffStats|null>;commit(repoPath:string,issueKey:string,rule:string):Promise<{ok:boolean;error?:string}>;checkoutMain(repoPath:string):Promise<{ok:boolean;error?:string}>}
 export interface FixerInput{issue:SonarIssue;repoPath:string;maxAttempts?:number;maxFilesPerFix?:number;maxLinesPerFix?:number;timeoutMs?:number;tirion?:TirionRunner;git?:GitRunner}
 export interface FixerResult{issueKey:string;branch:string|null;attempts:number;diff:DiffStats|null;decision:'fixed'|'failed';reason?:string}
 export function buildFixPrompt(issue:SonarIssue,maxFiles:number,maxLines:number):string{
@@ -10,10 +10,19 @@ export function buildFixPrompt(issue:SonarIssue,maxFiles:number,maxLines:number)
 }
 export function branchNameFor(issue:SonarIssue):string{return 'nightledger/'+issue.key.replace(/[^A-Za-z0-9._-]/g,'-');}
 export async function runFixer(input:FixerInput):Promise<FixerResult>{
+ try{
+  return await runFixerInner(input);
+ }finally{
+  if(input.git){
+   try{await input.git.checkoutMain(input.repoPath);}catch{}
+  }
+ }
+}
+async function runFixerInner(input:FixerInput):Promise<FixerResult>{
  const maxAttempts=input.maxAttempts??2;
  const maxFiles=input.maxFilesPerFix??1;
  const maxLines=input.maxLinesPerFix??50;
- const timeoutMs=input.timeoutMs??120000;
+ const timeoutMs=input.timeoutMs??600000;
  const branch=branchNameFor(input.issue);
  if(input.git){
   const c=await input.git.createBranch(input.repoPath,branch);
@@ -24,7 +33,7 @@ export async function runFixer(input:FixerInput):Promise<FixerResult>{
  let attempts=0;let ok=false;
  for(let a=1;a<=maxAttempts;a++){
   attempts=a;
-  const r=await tirion.run(prompt,timeoutMs);
+  const r=await tirion.run(prompt,timeoutMs,input.repoPath);
   if(r.ok){ok=true;break;}
  }
  let diff:DiffStats|null=null;
@@ -35,5 +44,11 @@ export async function runFixer(input:FixerInput):Promise<FixerResult>{
  if(diff&&(!limits(diff).ok))return{issueKey:input.issue.key,branch:branch,diff,attempts,decision:'failed',reason:'fix exceeds guardrails limits'};
  const s=safety(input.issue,diff);
  if(!s.allowed)return{issueKey:input.issue.key,branch:branch,diff,attempts,decision:'failed',reason:s.reasons.join(';')};
+ if(input.git){
+  if(!diff||(!diff.files&&!diff.linesAdded&&!diff.linesRemoved)){return{issueKey:input.issue.key,branch:branch,diff,attempts,decision:'failed',reason:'no changes'}};
+  const c=await input.git.commit(input.repoPath,input.issue.key,input.issue.rule);
+  if(!c.ok)return{issueKey:input.issue.key,branch:branch,diff,attempts,decision:'failed',reason:c.error??'commit failed'};
+  diff=await input.git.diffStats(input.repoPath);
+ }
  return{issueKey:input.issue.key,branch:branch,attempts,diff,decision:'fixed'};
 }

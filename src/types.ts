@@ -6,3 +6,5 @@ export interface GateStatus{status:'green'|'red'|'unknown'}
 export interface SonarCounts{open:number;total:number}
 export interface LedgerEntry{timestamp:string;issueKey:string;rule:string;file:string;claim:string;branch:string|null;diff:DiffStats|null;testsBefore:TestResult[]|null;testsAfter:TestResult[]|null;sonarBefore:SonarCounts;sonarAfter:SonarCounts;gateBefore:GateStatus|null;gateAfter:GateStatus|null;decision:Decision;attempts:number;durationMs:number;idempotencyKey:string}
 export type NewLedgerEntry=Omit<LedgerEntry,'timestamp'>;
+export interface PrOpenInput{issue:SonarIssue;branch:string;testsPassed:boolean;ledgerNote:string}
+export interface PrOpenResult{ok:boolean;error?:string;prUrl?:string}

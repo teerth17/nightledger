@@ -4,11 +4,11 @@ import {runGatekeeper, type GatekeeperResult} from './agents/gatekeeper.js';
 import {runReporter} from './agents/reporter.js';
 import {createLedger, type Ledger} from './ledger.js';
 import {classify, MAX_ATTEMPTS, MAX_FILES, MAX_LINES} from './guardrails.js';
-import type {Decision, GateStatus, NewLedgerEntry, SonarCounts, SonarIssue} from './types.js';
+import type {Decision, GateStatus, NewLedgerEntry, PrOpenInput, PrOpenResult, SonarCounts, SonarIssue} from './types.js';
 import type {SonarClient} from './sonar.js';
-export interface NightShiftConfig{sonar:SonarClient;repoPath:string;maxIssues?:number;dryRun?:boolean;git?:GitRunner;tirion?:TirionRunner;testRunner?:(repoPath:string)=>Promise<{ok:boolean;output?:string}>;openPr?:(branch:string)=>Promise<{ok:boolean;error?:string}>;ledgerPath:string;reportPath:string;idempotencyKeyFor?:(issueKey:string)=>string;log?:(line:string)=>void}
+export interface NightShiftConfig{sonar:SonarClient;repoPath:string;maxIssues?:number;dryRun?:boolean;git?:GitRunner;tirion?:TirionRunner;testRunner?:(repoPath:string)=>Promise<{ok:boolean;output?:string}>;openPr?:(input:PrOpenInput)=>Promise<PrOpenResult>;ledgerPath:string;reportPath:string;idempotencyKeyFor?:(issueKey:string)=>string;log?:(line:string)=>void}
 export interface NightShiftResult{entries:number;decisions:Partial<Record<Decision,number>>;dryRun:boolean}
-interface EntryExtra{fix?:FixerResult;gate?:GatekeeperResult|null;durationMs?:number}
+interface EntryExtra{fix?:FixerResult;gate?:GatekeeperResult|null;durationMs?:number;claim?:string}
 function idempotencyKeyForIssue(config:NightShiftConfig,issueKey:string):string{return config.idempotencyKeyFor?.(issueKey)??('issue:'+issueKey)}
 function fileOf(issue:SonarIssue):string{return issue.component.split(':').pop()??issue.component}
 async function captureSonarCounts(sonar:SonarClient):Promise<SonarCounts>{try{const r=await sonar.searchOpenIssues();if(r.ok){let open=0;for(const i of r.issues){if(classify(i)==='fixable')open++;}return {open,total:r.issues.length};}}catch{}return {open:0,total:0}}
@@ -18,7 +18,7 @@ async function appendEntry(ledger:Ledger,config:NightShiftConfig,issue:SonarIssu
  const sonarAfter=await captureSonarCounts(config.sonar);
  const gateBefore=await captureGateStatus(config.sonar);
  const gateAfter=extra?.gate?{status:extra.gate.gateStatus}:await captureGateStatus(config.sonar);
- const entry:NewLedgerEntry={issueKey:issue.key,rule:issue.rule,file:fileOf(issue),claim:'',branch:extra?.fix?.branch??null,diff:extra?.fix?.diff??null,testsBefore:null,testsAfter:null,sonarBefore,sonarAfter,gateBefore,gateAfter,decision,attempts:extra?.fix?.attempts??0,durationMs:extra?.durationMs??0,idempotencyKey:idempotencyKeyForIssue(config,issue.key)};
+ const entry:NewLedgerEntry={issueKey:issue.key,rule:issue.rule,file:fileOf(issue),claim:extra?.claim??'',branch:extra?.fix?.branch??null,diff:extra?.fix?.diff??null,testsBefore:null,testsAfter:null,sonarBefore,sonarAfter,gateBefore,gateAfter,decision,attempts:extra?.fix?.attempts??0,durationMs:extra?.durationMs??0,idempotencyKey:idempotencyKeyForIssue(config,issue.key)};
  await ledger.append(entry);
 }
 async function ensureEntry(ledger:Ledger,config:NightShiftConfig,issue:SonarIssue,decision:Decision,extra?:EntryExtra):Promise<void>{
@@ -33,12 +33,15 @@ async function processIssue(ledger:Ledger,config:NightShiftConfig,issue:SonarIss
   const fix=await runFixer({issue,repoPath:config.repoPath,maxAttempts:MAX_ATTEMPTS,maxFilesPerFix:MAX_FILES,maxLinesPerFix:MAX_LINES,tirion:config.tirion,git:config.git});
   let gate:GatekeeperResult|null=null;
   if(fix.decision==='fixed'){gate=await runGatekeeper({repoPath:config.repoPath,testRunner:config.testRunner,sonar:config.sonar});}
-  const decision:Decision=fix.decision==='fixed'&&gate&&gate.decision==='pr-ready'?'fixed':'failed';
+  let decision:Decision=fix.decision==='fixed'&&gate&&gate.decision==='pr-ready'?'fixed':'failed';
+  let claim:string|undefined;
   if(decision==='fixed'&&config.openPr&&fix.branch){
-   const pr=await config.openPr(fix.branch);
-   if(pr.ok){config.log?.('pr opened for '+fix.branch);}
+   const pr=await config.openPr({issue,branch:fix.branch,testsPassed:gate?gate.testsPassed:false,ledgerNote:'ledger: '+issue.key});
+   if(pr.ok){claim=pr.prUrl;config.log?.('pr opened for '+fix.branch);}
+   else{decision='failed';claim=pr.error??'pr open failed';config.log?.('pr open failed: '+(claim));}
   }
-  await ensureEntry(ledger,config,issue,decision,{fix,gate,durationMs:Date.now()-start});
+  if(decision==='fixed'&&!claim){decision='failed';claim='no pr url';}
+  await ensureEntry(ledger,config,issue,decision,{fix,gate,durationMs:Date.now()-start,claim});
  }catch{
   try{await ensureEntry(ledger,config,issue,'failed');}catch{}
  }
