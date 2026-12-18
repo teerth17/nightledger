@@ -1,11 +1,12 @@
 export const MAX_FILES=1,MAX_LINES=50,MAX_ATTEMPTS=2,MAX_ISSUES=10;
 export const FORBIDDEN=['auth','payment','dependency'];
-export const SAFE=['CODE_SMELL','BUG','UNUSED_CODE','COMPLEXITY','MISSING_TESTS'];
+export const SAFE_RULES:Set<string>=new Set(['unused-imports','unused-variables','empty-catch','duplicated-branches','needless-complexity','var-instead-of-const']);
 export function classify(i:{component:string;rule:string;title?:string;type?:string;tags?:string[]}):string{
  const t=[i.component,i.rule,i.title,...(i.tags??[])].join(' ').toLowerCase();
  if(FORBIDDEN.some(f=>t.includes(f)))return 'needs-human';
- if(!SAFE.includes(i.type??''))return 'excluded';
- return 'fixable';
+ if(i.type==='VULNERABILITY')return 'needs-human';
+ if((i.type==='CODE_SMELL'||i.type==='BUG')&&SAFE_RULES.has(i.rule))return 'fixable';
+ return 'excluded';
 }
 export function limits(d:{files:number;linesAdded:number;linesRemoved:number},mf=MAX_FILES,ml=MAX_LINES):{ok:boolean;violations:string[]}{
  const v:string[]=[];

@@ -6,7 +6,7 @@ import {runReporter} from '../src/agents/reporter.js';
 import {createLedger} from '../src/ledger.js';
 import {readFileSync} from 'node:fs';
 const fakeSonar:any={searchOpenIssues:async()=>({ok:true,issues:[
- {key:'A1',rule:'ts:S1',title:'t',component:'p:src/a.ts',type:'CODE_SMELL',severity:'MAJOR'},
+ {key:'A1',rule:'unused-imports',title:'t',component:'p:src/a.ts',type:'CODE_SMELL',severity:'MAJOR'},
  {key:'A2',rule:'ts:S2',title:'t',component:'p:src/auth/a.ts',type:'CODE_SMELL'},
  {key:'A3',rule:'ts:S3',title:'t',component:'p:src/a.ts',type:'VULNERABILITY'}
 ]})};
@@ -17,20 +17,20 @@ describe('scout',()=>{
   const s=await runScout({sonar:fakeSonar,maxIssues:10});
   expect(s.error).toBeNull();
   expect(s.queue.length).toBe(1);
-  expect(s.needsHuman.length).toBe(1);
-  expect(s.skipped.length).toBe(1);
+  expect(s.needsHuman.length).toBe(2);
+  expect(s.skipped.length).toBe(0);
  });
 });
 describe('fixer',()=>{
  it('fixes within guardrails',async()=>{
-  const f=await runFixer({issue:{key:'A1',rule:'ts:S1',title:'t',component:'p:src/a.ts',type:'CODE_SMELL'},repoPath:'/tmp',maxFilesPerFix:1,maxLinesPerFix:50,tirion:fakeTirion,git:fakeGit});
+  const f=await runFixer({issue:{key:'A1',rule:'unused-imports',title:'t',component:'p:src/a.ts',type:'CODE_SMELL'},repoPath:'/tmp',maxFilesPerFix:1,maxLinesPerFix:50,tirion:fakeTirion,git:fakeGit});
   expect(f.decision).toBe('fixed');
   expect(f.branch).toBe('nightledger/A1');
   expect(f.attempts).toBe(1);
  });
  it('fails when tirion never succeeds',async()=>{
   const t:any={run:async()=>({ok:false,output:''})};
-  const f=await runFixer({issue:{key:'A1',rule:'ts:S1',title:'t',component:'p:src/a.ts',type:'CODE_SMELL'},repoPath:'/tmp',maxAttempts:2,tirion:t,git:fakeGit});
+  const f=await runFixer({issue:{key:'A1',rule:'unused-imports',title:'t',component:'p:src/a.ts',type:'CODE_SMELL'},repoPath:'/tmp',maxAttempts:2,tirion:t,git:fakeGit});
   expect(f.decision).toBe('failed');
   expect(f.attempts).toBe(2);
  });

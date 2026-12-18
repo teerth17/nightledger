@@ -8,13 +8,19 @@ function entry(over:Partial<LedgerEntry>):LedgerEntry{
 }
 describe('guardrails',()=>{
  it('classifies fixable',()=>{
-  expect(classify({component:'proj:src/a.ts',rule:'ts:S1',type:'CODE_SMELL'})).toBe('fixable');
+  expect(classify({component:'proj:src/a.ts',rule:'unused-imports',type:'CODE_SMELL'})).toBe('fixable');
+ });
+ it('classifies BUG with safe rule as fixable',()=>{
+  expect(classify({component:'proj:src/a.ts',rule:'unused-imports',type:'BUG'})).toBe('fixable');
  });
  it('classifies needs-human for auth',()=>{
-  expect(classify({component:'proj:src/auth/login.ts',rule:'ts:S1',type:'CODE_SMELL'})).toBe('needs-human');
+  expect(classify({component:'proj:src/auth/login.ts',rule:'unused-imports',type:'CODE_SMELL'})).toBe('needs-human');
  });
- it('classifies excluded for unsafe type',()=>{
-  expect(classify({component:'proj:src/a.ts',rule:'ts:S1',type:'VULNERABILITY'})).toBe('excluded');
+ it('classifies needs-human for VULNERABILITY',()=>{
+  expect(classify({component:'proj:src/a.ts',rule:'unused-imports',type:'VULNERABILITY'})).toBe('needs-human');
+ });
+ it('classifies excluded for unknown rule',()=>{
+  expect(classify({component:'proj:src/a.ts',rule:'ts:S1',type:'CODE_SMELL'})).toBe('excluded');
  });
  it('limits allow/deny',()=>{
   expect(limits({files:1,linesAdded:10,linesRemoved:5}).ok).toBe(true);

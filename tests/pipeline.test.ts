@@ -5,7 +5,7 @@ import type {SonarClient} from '../src/sonar.js';
 import type {GitRunner, TirionRunner} from '../src/agents/fixer.js';
 import {createLedger, readLedger} from '../src/ledger.js';
 import type {NewLedgerEntry, SonarIssue} from '../src/types.js';
-const issue1:SonarIssue={key:'A1',rule:'ts:S1',title:'t',component:'p:src/a.ts',type:'CODE_SMELL',severity:'MAJOR'};
+const issue1:SonarIssue={key:'A1',rule:'unused-imports',title:'t',component:'p:src/a.ts',type:'CODE_SMELL',severity:'MAJOR'};
 const issue2:SonarIssue={key:'A2',rule:'ts:S2',title:'t',component:'p:src/auth/a.ts',type:'CODE_SMELL'};
 const issue3:SonarIssue={key:'A3',rule:'ts:S3',title:'t',component:'p:src/b.ts',type:'VULNERABILITY'};
 let seq=0;
@@ -33,13 +33,13 @@ describe('pipeline',()=>{
 
     const r=await runNightShift(cfg);
     expect(r.entries).toBe(3);
-    expect(r.decisions).toEqual({fixed:1,'needs-human':1,skipped:1});
+    expect(r.decisions).toEqual({fixed:1,'needs-human':2});
     expect(calls).toContain('createBranch');
     expect(calls).toContain('tirion');
     expect(calls).toContain('test');
     expect(calls).toContain('pr:nightledger/A1');
     const entries=readLedger(ledgerPath);
-    expect(entries.map(e=>e.decision)).toEqual(['fixed','needs-human','skipped']);
+    expect(entries.map(e=>e.decision)).toEqual(['fixed','needs-human','needs-human']);
   });
   it('skips issues already completed (idempotent resume)',async()=>{
     const ledgerPath=nextPath('nl-pipeline-b');
@@ -50,7 +50,7 @@ describe('pipeline',()=>{
     const cfg=makeConfig([issue1,issue2,issue3],{ledgerPath,reportPath,git:fakeGit(calls),tirion:fakeTirion(calls),testRunner:fakeTestRunner(calls),openPr:fakeOpenPr(calls)});
     const r=await runNightShift(cfg);
     expect(r.entries).toBe(3);
-    expect(r.decisions).toEqual({fixed:1,'needs-human':1,skipped:1});
+    expect(r.decisions).toEqual({fixed:1,'needs-human':2});
     expect(calls).toEqual([]);
     expect(readLedger(ledgerPath).length).toBe(3);
   });
@@ -61,7 +61,7 @@ describe('pipeline',()=>{
     const cfg=makeConfig([issue1,issue2,issue3],{ledgerPath,reportPath,git:fakeGit(calls),tirion:fakeTirion(calls,true),testRunner:fakeTestRunner(calls),openPr:fakeOpenPr(calls)});
     const r=await runNightShift(cfg);
     expect(r.entries).toBe(3);
-    expect(r.decisions).toEqual({failed:1,'needs-human':1,skipped:1});
+    expect(r.decisions).toEqual({failed:1,'needs-human':2});
     expect(calls).toContain('createBranch');
     expect(calls).toContain('tirion');
     expect(calls).not.toContain('test');
@@ -75,6 +75,6 @@ describe('pipeline',()=>{
     const r=await runNightShift(cfg);
     expect(calls).toEqual([]);
     expect(r.entries).toBe(3);
-    expect(r.decisions).toEqual({skipped:2,'needs-human':1});
+    expect(r.decisions).toEqual({skipped:1,'needs-human':2});
   });
 });
