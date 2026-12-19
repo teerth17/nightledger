@@ -11,7 +11,7 @@ async function existingFor(repoPath:string,issue:SonarIssue):Promise<ExistingIss
  const branchHasFix=b.ok;
  let prUrl: string|undefined;
  try{
-  const p=await runCmd('gh',['pr','list','--head',branch,'--json','url','--limit','1']);
+  const p=await runCmd('gh',['pr','list','--head',branch,'--json','url','--limit','1'],{cwd:repoPath});
   if(p.ok){
    const j=JSON.parse(p.stdout) as Array<{url?:string}>;
    if(Array.isArray(j)&&j.length>0)prUrl=j[0]?.url;
@@ -19,9 +19,9 @@ async function existingFor(repoPath:string,issue:SonarIssue):Promise<ExistingIss
  }catch{/*gh unavailable*/}
  return{prUrl,branchHasFix};
 }
-async function verifyPr(input:{issue:SonarIssue;branch:string}):Promise<boolean>{
+async function verifyPr(repoPath:string,input:{issue:SonarIssue;branch:string}):Promise<boolean>{
  try{
-  const p=await runCmd('gh',['pr','list','--head',input.branch,'--json','url','--limit','1']);
+  const p=await runCmd('gh',['pr','list','--head',input.branch,'--json','url','--limit','1'],{cwd:repoPath});
   if(!p.ok)return false;
   const j=JSON.parse(p.stdout) as Array<{url?:string}>;
   return Array.isArray(j)&&j.length>0;
@@ -60,7 +60,7 @@ export async function main(): Promise<void> {
     sleep: paced ? (async (ms: number) => { await new Promise((r) => setTimeout(r, ms)); }) : undefined,
     baselineTests: createTestRunner(),
     existing: (issue: SonarIssue) => existingFor(repoPath, issue),
-    verifyPr: (input: {issue: SonarIssue;branch: string}) => verifyPr(input)
+    verifyPr: (input: {issue: SonarIssue;branch: string}) => verifyPr(repoPath, input)
   };
   const result = await runNightShift(config);
   log('night shift finished: ' + result.entries + ' entries');

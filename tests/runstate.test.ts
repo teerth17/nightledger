@@ -34,4 +34,14 @@ describe('runstate',()=>{
   const d=resolveRunDir({});
   expect(d.startsWith('runs/')).toBe(true);
  });
+ it('targetMinutesFromEnv reads process.env by default',()=>{
+  const prev=process.env.NIGHTLEDGER_RUN_MINUTES;
+  process.env.NIGHTLEDGER_RUN_MINUTES='45';
+  try{expect(targetMinutesFromEnv()).toBe(45);}finally{if(prev===undefined)delete process.env.NIGHTLEDGER_RUN_MINUTES;else process.env.NIGHTLEDGER_RUN_MINUTES=prev;}
+ });
+ it('resolveRunDir reads process.env by default',()=>{
+  const prev=process.env.RUN_DIR;
+  process.env.RUN_DIR='/tmp/nl-env-default-run';
+  try{expect(resolveRunDir()).toBe('/tmp/nl-env-default-run');}finally{if(prev===undefined)delete process.env.RUN_DIR;else process.env.RUN_DIR=prev;}
+ });
 });

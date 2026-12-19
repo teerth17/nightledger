@@ -1,13 +1,15 @@
 import {existsSync,mkdirSync,readFileSync,writeFileSync} from 'node:fs';
 export interface RunState{startedAt:string;deadline:string;targetMinutes:number;}
 export function targetMinutesFromEnv(env?:NodeJS.ProcessEnv):number{
- const raw=env?.NIGHTLEDGER_RUN_MINUTES??'0';
+ const e=env??process.env;
+ const raw=e.NIGHTLEDGER_RUN_MINUTES??'0';
  const n=Number(raw);
  if(!Number.isFinite(n)||n<0)return 0;
  return n;
 }
 export function resolveRunDir(env?:NodeJS.ProcessEnv):string{
- if(env?.RUN_DIR)return env.RUN_DIR;
+ const e=env??process.env;
+ if(e.RUN_DIR)return e.RUN_DIR;
  return 'runs/'+new Date().toISOString().replace(/[:.]/g,'-');
 }
 export function createRunState(targetMinutes:number,now?:()=>Date):RunState{
