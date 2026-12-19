@@ -41,9 +41,14 @@ async function processIssue(ledger:Ledger,config:NightShiftConfig,issue:SonarIss
    else{decision='failed';claim=pr.error??'pr open failed';config.log?.('pr open failed: '+(claim));}
   }
   if(decision==='fixed'&&!claim){decision='failed';claim='no pr url';}
+  if(decision==='failed'&&claim===undefined){claim=fix?.reason??gate?.reason??'decision failed';}
   await ensureEntry(ledger,config,issue,decision,{fix,gate,durationMs:Date.now()-start,claim});
  }catch{
-  try{await ensureEntry(ledger,config,issue,'failed');}catch{}
+  try{await ensureEntry(ledger,config,issue,'failed',{claim:'error'});}catch{}
+ }finally{
+  if(config.git){
+   try{await config.git.checkoutMain(config.repoPath);}catch{}
+  }
  }
 }
 export async function runNightShift(config:NightShiftConfig):Promise<NightShiftResult>{

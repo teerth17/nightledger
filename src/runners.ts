@@ -58,7 +58,7 @@ export function createTestRunner():(repoPath:string)=>Promise<{ok:boolean;output
 export function prFileOf(issue:SonarIssue):string{return issue.component.split(':').pop()??issue.component}
 export function prTitleFor(issue:SonarIssue):string{return 'NightLedger fix: '+issue.rule+' in '+prFileOf(issue)}
 export function prBodyFor(input:PrOpenInput):string{
- return 'Issue: '+input.issue.key+'\nRule: '+input.issue.rule+'\nFile: '+prFileOf(input.issue)+'\nTests passed: '+(input.testsPassed?'yes':'no')+'\n'+input.ledgerNote;
+ return 'Issue: '+input.issue.key+'\nRule: '+input.issue.rule+'\nFile: '+prFileOf(input.issue)+'\nTests passed: '+(input.testsPassed?'yes':'no')+'\n'+input.ledgerNote+'\nPR Sonar analysis is the real gate check.';
 }
 export function prCreateArgs(input:PrOpenInput):string[]{
  return ['pr','create','--base','main','--head',input.branch,'--title',prTitleFor(input.issue),'--body',prBodyFor(input)];
@@ -78,11 +78,13 @@ export function createPrOpener(repoPath:string):(input:PrOpenInput)=>Promise<PrO
  };
 }
 
+export function tirionModel():string{return process.env.TIRION_MODEL??'recursive/flint-v1.1:free';}
+export function tirionArgs(prompt:string):string[]{return ['--build-base-model',tirionModel(),'--prompt',prompt,'--access','workspace'];}
 export function createTirionRunner():TirionRunner{
   return{
     async run(prompt,timeoutMs,repoPath?){
-      const r=await runCmd('tirion',['--prompt',prompt,'--access','workspace'],{cwd:repoPath,timeoutMs});
-      return{ok:r.ok,output:r.stdout};
+      const r=await runCmd('tirion',tirionArgs(prompt),{cwd:repoPath,timeoutMs});
+      return{ok:r.ok,output:r.stdout,stderr:r.stderr};
     }
   };
 }

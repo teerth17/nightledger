@@ -60,7 +60,7 @@ describe('pipeline',()=>{
   expect(readLedger(ledgerPath).length).toBe(3);
  });
  it('isolates per-issue failure',async()=>{
-  const {cfg,calls}=makeTestConfig('nl-pipeline-c',undefined,true);
+  const {cfg,calls,ledgerPath}=makeTestConfig('nl-pipeline-c',undefined,true);
   const r=await runNightShift(cfg);
   expect(r.entries).toBe(3);
   expect(r.decisions).toEqual({failed:1,'needs-human':2});
@@ -68,6 +68,8 @@ describe('pipeline',()=>{
   expect(calls).toContain('tirion');
   expect(calls).not.toContain('test');
   expect(calls).not.toContain('pr:nightledger/A1');
+  const entries=readLedger(ledgerPath);
+  expect(entries[0].claim).toContain('tirion attempts failed');
  });
  it('dry-run makes no mutating calls',async()=>{
   const {cfg,calls}=makeTestConfig('nl-pipeline-d',{dryRun:true});
@@ -87,5 +89,24 @@ describe('pipeline',()=>{
   const entries=readLedger(ledgerPath);
   expect(entries.map(e=>e.decision)).toEqual(['failed','needs-human','needs-human']);
   expect(entries[0].claim).toBe('gh error');
+ });
+ it('records tirion failure reason in ledger claim',async()=>{
+  const t:any={run:async(_p:string,_t:number,_r?:string)=>({ok:false,output:'boom out',stderr:'boom err'})};
+  const {cfg,ledgerPath}=makeTestConfig('nl-pipeline-g',{tirion:t});
+  const r=await runNightShift(cfg);
+  expect(r.decisions).toEqual({failed:1,'needs-human':2});
+  const entries=readLedger(ledgerPath);
+  expect(entries[0].claim).toContain('tirion attempts failed');
+  expect(entries[0].claim).toContain('boom out');
+  expect(entries[0].claim).toContain('boom err');
+ });
+ it('tests run on fix branch; checkoutMain in finally',async()=>{
+  const calls:string[]=[];
+  let sawMain=false;
+  const cfg=makeConfig([issue1],{ledgerPath:nextPath('o'),reportPath:nextPath('o'),git:fakeGit(calls),tirion:fakeTirion(calls),testRunner:async()=>{sawMain=calls.includes('checkoutMain');calls.push('test');return {ok:true};},openPr:fakeOpenPr(calls)});
+  await runNightShift(cfg);
+  expect(sawMain).toBe(false);
+  expect(calls.indexOf('test')).toBeLessThan(calls.indexOf('checkoutMain'));
+  expect(calls[calls.length-1]).toBe('checkoutMain');
  });
 });
