@@ -11,15 +11,16 @@ describe('evidence',()=>{
   const g=await captureGateStatus(fakeSonar);
   expect(g).toEqual({status:'green'});
  });
- it('parseTestCounts parses vitest output',()=>{
-  expect(parseTestCounts('Tests  132 passed (132)')).toEqual({passed:132,total:132});
- });
- it('parseTestCounts parses jest output',()=>{
-  expect(parseTestCounts('Tests: 5 passed, 2 total')).toEqual({passed:5,total:2});
- });
- it('parseTestCounts returns null when unparseable',()=>{
-  expect(parseTestCounts('')).toBeNull();
-  expect(parseTestCounts('no match here')).toBeNull();
-  expect(parseTestCounts(undefined)).toBeNull();
+ const parseCases:[string|undefined,unknown][]=[
+  ['Tests  132 passed (132)',{passed:132,total:132}],
+  ['Tests: 5 passed, 2 total',{passed:5,total:2}],
+  ['27 passed',{passed:27,total:27}],
+  ['27 total',null],
+  ['no match here',null],
+  [undefined,null],
+  ['',null],
+ ];
+ it.each(parseCases)('parseTestCounts %s',(_input,expected)=>{
+  expect(parseTestCounts(_input)).toEqual(expected);
  });
 });

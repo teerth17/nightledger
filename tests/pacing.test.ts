@@ -1,5 +1,6 @@
 import {describe,it,expect} from 'vitest';
-import {adaptiveCooldownMs,heartbeatLine} from '../src/pacing.js';
+import {adaptiveCooldownMs,averagePacedDurationMs,heartbeatLine} from '../src/pacing.js';
+interface AvgCase{name:string;input:{decision:'fixed'|'failed'|'skipped'|'needs-human'|null;durationMs:number}[];expected:number;}
 describe('pacing math',()=>{
  it('computes adaptive cooldown',()=>{
   expect(adaptiveCooldownMs({remainingMs:6*60000,queued:2,avgDurationMs:0})).toBe(180000);
@@ -15,5 +16,14 @@ describe('pacing math',()=>{
  });
  it('heartbeat line format',()=>{
   expect(heartbeatLine({elapsedMs:65000,remainingMs:115000,queueLeft:2,decisionsSoFar:5})).toBe('heartbeat elapsed=65.0s remaining=115.0s queueLeft=2 decisions=5');
+ });
+ const avgCases:[AvgCase,...AvgCase[]]=[
+  {name:'fixed and failed count toward the average',input:[{decision:'fixed',durationMs:100},{decision:'failed',durationMs:200}],expected:150},
+  {name:'skipped and needs-human are excluded from the average',input:[{decision:'fixed',durationMs:100},{decision:'skipped',durationMs:5000},{decision:'needs-human',durationMs:7000},{decision:'failed',durationMs:200}],expected:150},
+  {name:'only skipped and needs-human yields 0',input:[{decision:'skipped',durationMs:5000},{decision:'needs-human',durationMs:7000}],expected:0},
+  {name:'empty input yields 0',input:[],expected:0},
+ ];
+ it.each(avgCases)('$name',({input,expected})=>{
+  expect(averagePacedDurationMs(input)).toBe(expected);
  });
 });

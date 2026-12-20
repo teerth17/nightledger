@@ -19,10 +19,20 @@ export async function captureGateStatus(sonar:SonarClient):Promise<GateStatus|nu
 }
 export function parseTestCounts(output?:string):{passed:number;total:number}|null{
  if(typeof output!=='string'||output.length===0)return null;
- const m=output.match(/(\d+)\s+passed/);
- if(!m)return null;
- const passed=Number(m[1]);
- const t=output.match(/(\d+)\s+total/);
- const total=t?Number(t[1]):passed;
+ const passed=parseCountForWord(output,'passed');
+ if(passed===null)return null;
+ const total=parseCountForWord(output,'total')??passed;
  return {passed,total};
 }
+function parseCountForWord(output:string,word:string):number|null{
+ const idx=output.indexOf(word);
+ if(idx<=0)return null;
+ let i=idx-1;
+ while(i>=0&&isSpaceChar(output.charCodeAt(i)))i--;
+ if(i<0||!isDigitChar(output.charCodeAt(i)))return null;
+ const end=i;
+ while(i>=0&&isDigitChar(output.charCodeAt(i)))i--;
+ return Number(output.slice(i+1,end+1));
+}
+function isSpaceChar(c:number):boolean{return c===32||c===9||c===10||c===13||c===12||c===11;}
+function isDigitChar(c:number):boolean{return c>=48&&c<=57;}

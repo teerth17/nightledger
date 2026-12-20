@@ -29,3 +29,8 @@ export function createLedger(filePath:string):Ledger{
 export function appendEntry(filePath:string,entry:NewLedgerEntry):LedgerEntry{return createLedger(filePath).append(entry);}
 export function readLedger(filePath:string):LedgerEntry[]{return readLedgerFile(filePath);}
 export function hasCompletedLedger(filePath:string,idempotencyKey:string):boolean{return readLedger(filePath).some(e=>e.idempotencyKey===idempotencyKey);}
+export function latestEntryPerIssue(entries:LedgerEntry[]):LedgerEntry[]{
+ const byKey=new Map<string,LedgerEntry>();
+ for(const e of entries){byKey.set(e.issueKey,e);}
+ return [...byKey.values()];
+}
