@@ -1,0 +1,280 @@
+2026-12-20T00:41:35.622Z maxIssues effective: 40
+2026-12-20T00:41:35.622Z run started (dry-run=0) in runs/night-2
+2026-12-20T00:41:35.623Z maxIssues effective: 40
+2026-12-20T00:41:38.834Z scout: 33 queued, 0 needs-human, 0 skipped
+2026-12-20T00:41:40.338Z cooldown 0m (reason: no model call (decision: skipped))
+2026-12-20T00:41:41.524Z cooldown 0m (reason: no model call (decision: skipped))
+2026-12-20T00:41:42.629Z cooldown 0m (reason: no model call (decision: skipped))
+2026-12-20T00:41:43.704Z cooldown 0m (reason: no model call (decision: skipped))
+2026-12-20T00:41:44.702Z cooldown 0m (reason: no model call (decision: skipped))
+2026-12-20T00:41:46.012Z cooldown 0m (reason: no model call (decision: skipped))
+2026-12-20T00:41:47.189Z cooldown 0m (reason: no model call (decision: skipped))
+2026-12-20T00:41:48.367Z cooldown 0m (reason: no model call (decision: skipped))
+2026-12-20T00:41:49.531Z cooldown 0m (reason: no model call (decision: skipped))
+2026-12-20T00:41:50.744Z cooldown 0m (reason: no model call (decision: skipped))
+2026-12-20T00:44:27.829Z pr opened for nightledger/AaKQ5C8BKCzg2T7bWs52
+2026-12-20T00:44:28.252Z cooldown 14.3m (reason: model call complete)
+2026-12-20T00:45:34.487Z heartbeat elapsed=235.7s remaining=22261.1s queueLeft=22 decisions=11
+2026-12-20T00:46:40.897Z heartbeat elapsed=302.1s remaining=22194.7s queueLeft=22 decisions=11
+2026-12-20T00:47:47.245Z heartbeat elapsed=368.4s remaining=22128.4s queueLeft=22 decisions=11
+2026-12-20T00:48:53.641Z heartbeat elapsed=434.8s remaining=22062.0s queueLeft=22 decisions=11
+2026-12-20T00:50:00.009Z heartbeat elapsed=501.2s remaining=21995.6s queueLeft=22 decisions=11
+2026-12-20T00:51:06.364Z heartbeat elapsed=567.5s remaining=21929.3s queueLeft=22 decisions=11
+2026-12-20T00:52:12.832Z heartbeat elapsed=634.0s remaining=21862.8s queueLeft=22 decisions=11
+2026-12-20T00:53:19.131Z heartbeat elapsed=700.3s remaining=21796.5s queueLeft=22 decisions=11
+2026-12-20T00:54:25.446Z heartbeat elapsed=766.6s remaining=21730.2s queueLeft=22 decisions=11
+2026-12-20T00:55:31.748Z heartbeat elapsed=832.9s remaining=21663.9s queueLeft=22 decisions=11
+2026-12-20T00:56:37.928Z heartbeat elapsed=899.1s remaining=21597.7s queueLeft=22 decisions=11
+2026-12-20T00:57:44.090Z heartbeat elapsed=965.3s remaining=21531.5s queueLeft=22 decisions=11
+2026-12-20T00:58:50.363Z heartbeat elapsed=1031.5s remaining=21465.3s queueLeft=22 decisions=11
+2026-12-20T00:59:56.690Z heartbeat elapsed=1097.9s remaining=21398.9s queueLeft=22 decisions=11
+2026-12-20T01:00:14.863Z heartbeat elapsed=1116.0s remaining=21380.8s queueLeft=22 decisions=11
+2026-12-20T01:13:05.624Z pr opened for nightledger/AaKQ5C8CKCzg2T7bWs53
+2026-12-20T01:13:06.074Z cooldown 8.6m (reason: model call complete)
+2026-12-20T01:14:12.456Z heartbeat elapsed=1953.6s remaining=20543.2s queueLeft=21 decisions=12
+2026-12-20T01:15:18.811Z heartbeat elapsed=2020.0s remaining=20476.8s queueLeft=21 decisions=12
+2026-12-20T01:16:25.278Z heartbeat elapsed=2086.4s remaining=20410.3s queueLeft=21 decisions=12
+2026-12-20T01:17:31.604Z heartbeat elapsed=2152.8s remaining=20344.0s queueLeft=21 decisions=12
+2026-12-20T01:18:38.202Z heartbeat elapsed=2219.4s remaining=20277.4s queueLeft=21 decisions=12
+2026-12-20T01:19:44.462Z heartbeat elapsed=2285.6s remaining=20211.2s queueLeft=21 decisions=12
+2026-12-20T01:20:51.111Z heartbeat elapsed=2352.3s remaining=20144.5s queueLeft=21 decisions=12
+2026-12-20T01:21:57.463Z heartbeat elapsed=2418.6s remaining=20078.2s queueLeft=21 decisions=12
+2026-12-20T01:22:38.865Z heartbeat elapsed=2460.0s remaining=20036.8s queueLeft=21 decisions=12
+2026-12-20T01:44:51.141Z cooldown 3.0m (reason: model call complete)
+2026-12-20T01:45:57.531Z heartbeat elapsed=3858.7s remaining=18638.1s queueLeft=20 decisions=13
+2026-12-20T01:47:04.244Z heartbeat elapsed=3925.4s remaining=18571.4s queueLeft=20 decisions=13
+2026-12-20T01:48:08.529Z heartbeat elapsed=3989.7s remaining=18507.1s queueLeft=20 decisions=13
+2026-12-20T01:48:15.042Z heartbeat elapsed=3996.2s remaining=18500.6s queueLeft=20 decisions=13
+2026-12-20T02:01:15.551Z pr opened for nightledger/AaKQ5C8MKCzg2T7bWs58
+2026-12-20T02:01:16.081Z cooldown 2.9m (reason: model call complete)
+2026-12-20T02:02:22.778Z heartbeat elapsed=4843.9s remaining=17652.8s queueLeft=19 decisions=14
+2026-12-20T02:03:29.295Z heartbeat elapsed=4910.5s remaining=17586.3s queueLeft=19 decisions=14
+2026-12-20T02:04:25.987Z heartbeat elapsed=4967.2s remaining=17529.6s queueLeft=19 decisions=14
+2026-12-20T02:26:45.421Z cooldown 0.4m (reason: model call complete)
+2026-12-20T02:27:10.492Z heartbeat elapsed=6331.7s remaining=16165.1s queueLeft=18 decisions=15
+2026-12-20T02:49:26.619Z cooldown 0m (reason: model call complete)
+2026-12-20T02:49:27.972Z cooldown 0m (reason: no model call (decision: skipped))
+2026-12-20T02:49:32.559Z cooldown 0m (reason: no model call (decision: skipped))
+2026-12-20T02:49:33.707Z cooldown 0m (reason: no model call (decision: skipped))
+2026-12-20T02:49:34.707Z cooldown 0m (reason: no model call (decision: skipped))
+2026-12-20T02:49:35.707Z cooldown 0m (reason: no model call (decision: skipped))
+2026-12-20T02:49:37.059Z cooldown 0m (reason: no model call (decision: skipped))
+2026-12-20T02:49:38.181Z cooldown 0m (reason: no model call (decision: skipped))
+2026-12-20T02:49:39.376Z cooldown 0m (reason: no model call (decision: skipped))
+2026-12-20T02:49:40.621Z cooldown 0m (reason: no model call (decision: skipped))
+2026-12-20T02:49:42.858Z cooldown 0m (reason: no model call (decision: skipped))
+2026-12-20T02:49:43.954Z cooldown 0m (reason: no model call (decision: skipped))
+2026-12-20T02:54:15.712Z pr opened for nightledger/AaKQ5C6fKCzg2T7bWs5z
+2026-12-20T02:54:16.119Z cooldown 20m (reason: model call complete)
+2026-12-20T02:55:22.821Z heartbeat elapsed=8024.0s remaining=14472.8s queueLeft=5 decisions=28
+2026-12-20T02:56:29.518Z heartbeat elapsed=8090.7s remaining=14406.1s queueLeft=5 decisions=28
+2026-12-20T02:57:36.247Z heartbeat elapsed=8157.4s remaining=14339.4s queueLeft=5 decisions=28
+2026-12-20T02:58:42.931Z heartbeat elapsed=8224.1s remaining=14272.7s queueLeft=5 decisions=28
+2026-12-20T02:59:49.661Z heartbeat elapsed=8290.8s remaining=14206.0s queueLeft=5 decisions=28
+2026-12-20T03:00:56.385Z heartbeat elapsed=8357.6s remaining=14139.2s queueLeft=5 decisions=28
+2026-12-20T03:02:03.072Z heartbeat elapsed=8424.2s remaining=14072.5s queueLeft=5 decisions=28
+2026-12-20T03:03:09.801Z heartbeat elapsed=8491.0s remaining=14005.8s queueLeft=5 decisions=28
+2026-12-20T03:04:16.486Z heartbeat elapsed=8557.7s remaining=13939.1s queueLeft=5 decisions=28
+2026-12-20T03:05:23.184Z heartbeat elapsed=8624.4s remaining=13872.4s queueLeft=5 decisions=28
+2026-12-20T03:06:29.888Z heartbeat elapsed=8691.1s remaining=13805.7s queueLeft=5 decisions=28
+2026-12-20T03:07:36.615Z heartbeat elapsed=8757.8s remaining=13739.0s queueLeft=5 decisions=28
+2026-12-20T03:08:43.312Z heartbeat elapsed=8824.5s remaining=13672.3s queueLeft=5 decisions=28
+2026-12-20T03:09:49.995Z heartbeat elapsed=8891.2s remaining=13605.6s queueLeft=5 decisions=28
+2026-12-20T03:10:56.709Z heartbeat elapsed=8957.9s remaining=13538.9s queueLeft=5 decisions=28
+2026-12-20T03:12:03.399Z heartbeat elapsed=9024.6s remaining=13472.2s queueLeft=5 decisions=28
+2026-12-20T03:13:10.091Z heartbeat elapsed=9091.3s remaining=13405.5s queueLeft=5 decisions=28
+2026-12-20T03:14:16.816Z heartbeat elapsed=9158.0s remaining=13338.8s queueLeft=5 decisions=28
+2026-12-20T03:15:23.539Z heartbeat elapsed=9224.7s remaining=13272.1s queueLeft=5 decisions=28
+2026-12-20T03:16:30.212Z heartbeat elapsed=9291.4s remaining=13205.4s queueLeft=5 decisions=28
+2026-12-20T03:20:52.341Z pr opened for nightledger/AaKQ5C7-KCzg2T7bWs50
+2026-12-20T03:20:52.753Z cooldown 20m (reason: model call complete)
+2026-12-20T03:21:59.440Z heartbeat elapsed=9620.6s remaining=12876.2s queueLeft=4 decisions=29
+2026-12-20T03:23:06.160Z heartbeat elapsed=9687.3s remaining=12809.5s queueLeft=4 decisions=29
+2026-12-20T03:24:12.852Z heartbeat elapsed=9754.0s remaining=12742.8s queueLeft=4 decisions=29
+2026-12-20T03:25:19.567Z heartbeat elapsed=9820.7s remaining=12676.0s queueLeft=4 decisions=29
+2026-12-20T03:26:26.283Z heartbeat elapsed=9887.4s remaining=12609.3s queueLeft=4 decisions=29
+2026-12-20T03:27:33.010Z heartbeat elapsed=9954.2s remaining=12542.6s queueLeft=4 decisions=29
+2026-12-20T03:28:39.726Z heartbeat elapsed=10020.9s remaining=12475.9s queueLeft=4 decisions=29
+2026-12-20T03:29:46.452Z heartbeat elapsed=10087.6s remaining=12409.2s queueLeft=4 decisions=29
+2026-12-20T03:30:53.162Z heartbeat elapsed=10154.3s remaining=12342.5s queueLeft=4 decisions=29
+2026-12-20T03:31:59.889Z heartbeat elapsed=10221.1s remaining=12275.7s queueLeft=4 decisions=29
+2026-12-20T03:33:06.613Z heartbeat elapsed=10287.8s remaining=12209.0s queueLeft=4 decisions=29
+2026-12-20T03:34:13.334Z heartbeat elapsed=10354.5s remaining=12142.3s queueLeft=4 decisions=29
+2026-12-20T03:35:20.066Z heartbeat elapsed=10421.2s remaining=12075.6s queueLeft=4 decisions=29
+2026-12-20T03:36:26.795Z heartbeat elapsed=10488.0s remaining=12008.8s queueLeft=4 decisions=29
+2026-12-20T03:37:33.519Z heartbeat elapsed=10554.7s remaining=11942.1s queueLeft=4 decisions=29
+2026-12-20T03:38:40.192Z heartbeat elapsed=10621.4s remaining=11875.4s queueLeft=4 decisions=29
+2026-12-20T03:39:46.920Z heartbeat elapsed=10688.1s remaining=11808.7s queueLeft=4 decisions=29
+2026-12-20T03:40:53.615Z heartbeat elapsed=10754.8s remaining=11742.0s queueLeft=4 decisions=29
+2026-12-20T03:42:00.330Z heartbeat elapsed=10821.5s remaining=11675.3s queueLeft=4 decisions=29
+2026-12-20T03:43:07.058Z heartbeat elapsed=10888.2s remaining=11608.6s queueLeft=4 decisions=29
+2026-12-20T03:44:25.368Z pr opened for nightledger/AaKQ5C8AKCzg2T7bWs51
+2026-12-20T03:44:25.778Z cooldown 20m (reason: model call complete)
+2026-12-20T03:45:32.490Z heartbeat elapsed=11033.7s remaining=11463.1s queueLeft=3 decisions=30
+2026-12-20T03:46:39.169Z heartbeat elapsed=11100.3s remaining=11396.4s queueLeft=3 decisions=30
+2026-12-20T03:47:45.897Z heartbeat elapsed=11167.1s remaining=11329.7s queueLeft=3 decisions=30
+2026-12-20T03:48:52.591Z heartbeat elapsed=11233.8s remaining=11263.0s queueLeft=3 decisions=30
+2026-12-20T03:49:59.303Z heartbeat elapsed=11300.5s remaining=11196.3s queueLeft=3 decisions=30
+2026-12-20T03:51:05.973Z heartbeat elapsed=11367.1s remaining=11129.6s queueLeft=3 decisions=30
+2026-12-20T03:52:12.686Z heartbeat elapsed=11433.9s remaining=11062.9s queueLeft=3 decisions=30
+2026-12-20T03:53:19.383Z heartbeat elapsed=11500.5s remaining=10996.2s queueLeft=3 decisions=30
+2026-12-20T03:54:26.057Z heartbeat elapsed=11567.2s remaining=10929.6s queueLeft=3 decisions=30
+2026-12-20T03:55:32.739Z heartbeat elapsed=11633.9s remaining=10862.9s queueLeft=3 decisions=30
+2026-12-20T03:56:39.467Z heartbeat elapsed=11700.6s remaining=10796.1s queueLeft=3 decisions=30
+2026-12-20T03:57:46.147Z heartbeat elapsed=11767.3s remaining=10729.5s queueLeft=3 decisions=30
+2026-12-20T03:58:52.824Z heartbeat elapsed=11834.0s remaining=10662.8s queueLeft=3 decisions=30
+2026-12-20T03:59:59.503Z heartbeat elapsed=11900.7s remaining=10596.1s queueLeft=3 decisions=30
+2026-12-20T04:01:06.169Z heartbeat elapsed=11967.3s remaining=10529.4s queueLeft=3 decisions=30
+2026-12-20T04:02:12.887Z heartbeat elapsed=12034.1s remaining=10462.7s queueLeft=3 decisions=30
+2026-12-20T04:03:19.609Z heartbeat elapsed=12100.8s remaining=10396.0s queueLeft=3 decisions=30
+2026-12-20T04:04:26.329Z heartbeat elapsed=12167.5s remaining=10329.3s queueLeft=3 decisions=30
+2026-12-20T04:05:33.047Z heartbeat elapsed=12234.2s remaining=10262.6s queueLeft=3 decisions=30
+2026-12-20T04:06:39.773Z heartbeat elapsed=12300.9s remaining=10195.8s queueLeft=3 decisions=30
+2026-12-20T04:08:13.908Z pr opened for nightledger/AaKQ5C8GKCzg2T7bWs55
+2026-12-20T04:08:14.387Z cooldown 20m (reason: model call complete)
+2026-12-20T04:09:21.117Z heartbeat elapsed=12462.3s remaining=10034.5s queueLeft=2 decisions=31
+2026-12-20T04:10:27.836Z heartbeat elapsed=12529.0s remaining=9967.8s queueLeft=2 decisions=31
+2026-12-20T04:11:34.537Z heartbeat elapsed=12595.7s remaining=9901.1s queueLeft=2 decisions=31
+2026-12-20T04:12:41.225Z heartbeat elapsed=12662.4s remaining=9834.4s queueLeft=2 decisions=31
+2026-12-20T04:13:47.900Z heartbeat elapsed=12729.1s remaining=9767.7s queueLeft=2 decisions=31
+2026-12-20T04:14:54.577Z heartbeat elapsed=12795.7s remaining=9701.0s queueLeft=2 decisions=31
+2026-12-20T04:16:01.302Z heartbeat elapsed=12862.5s remaining=9634.3s queueLeft=2 decisions=31
+2026-12-20T04:17:08.015Z heartbeat elapsed=12929.2s remaining=9567.6s queueLeft=2 decisions=31
+2026-12-20T04:18:14.719Z heartbeat elapsed=12995.9s remaining=9500.9s queueLeft=2 decisions=31
+2026-12-20T04:19:21.439Z heartbeat elapsed=13062.6s remaining=9434.2s queueLeft=2 decisions=31
+2026-12-20T04:20:29.799Z heartbeat elapsed=13131.0s remaining=9365.8s queueLeft=2 decisions=31
+2026-12-20T04:21:34.832Z heartbeat elapsed=13196.0s remaining=9300.8s queueLeft=2 decisions=31
+2026-12-20T04:22:41.562Z heartbeat elapsed=13262.7s remaining=9234.1s queueLeft=2 decisions=31
+2026-12-20T04:23:48.288Z heartbeat elapsed=13329.5s remaining=9167.3s queueLeft=2 decisions=31
+2026-12-20T04:24:55.011Z heartbeat elapsed=13396.2s remaining=9100.6s queueLeft=2 decisions=31
+2026-12-20T04:26:01.862Z heartbeat elapsed=13463.0s remaining=9033.8s queueLeft=2 decisions=31
+2026-12-20T04:27:08.449Z heartbeat elapsed=13529.6s remaining=8967.2s queueLeft=2 decisions=31
+2026-12-20T04:28:15.129Z heartbeat elapsed=13596.3s remaining=8900.5s queueLeft=2 decisions=31
+2026-12-20T04:29:21.845Z heartbeat elapsed=13663.0s remaining=8833.8s queueLeft=2 decisions=31
+2026-12-20T04:30:28.576Z heartbeat elapsed=13729.7s remaining=8767.0s queueLeft=2 decisions=31
+2026-12-20T04:38:40.780Z pr opened for nightledger/AaKQ5C8IKCzg2T7bWs56
+2026-12-20T04:38:41.178Z cooldown 20m (reason: model call complete)
+2026-12-20T04:39:47.904Z heartbeat elapsed=14289.1s remaining=8207.7s queueLeft=1 decisions=32
+2026-12-20T04:40:54.628Z heartbeat elapsed=14355.8s remaining=8141.0s queueLeft=1 decisions=32
+2026-12-20T04:42:01.349Z heartbeat elapsed=14422.5s remaining=8074.3s queueLeft=1 decisions=32
+2026-12-20T04:43:08.071Z heartbeat elapsed=14489.2s remaining=8007.5s queueLeft=1 decisions=32
+2026-12-20T04:44:14.794Z heartbeat elapsed=14556.0s remaining=7940.8s queueLeft=1 decisions=32
+2026-12-20T04:45:21.519Z heartbeat elapsed=14622.7s remaining=7874.1s queueLeft=1 decisions=32
+2026-12-20T04:46:28.237Z heartbeat elapsed=14689.4s remaining=7807.4s queueLeft=1 decisions=32
+2026-12-20T04:47:34.938Z heartbeat elapsed=14756.1s remaining=7740.7s queueLeft=1 decisions=32
+2026-12-20T04:48:41.651Z heartbeat elapsed=14822.8s remaining=7674.0s queueLeft=1 decisions=32
+2026-12-20T04:49:48.381Z heartbeat elapsed=14889.5s remaining=7607.2s queueLeft=1 decisions=32
+2026-12-20T04:50:55.090Z heartbeat elapsed=14956.3s remaining=7540.5s queueLeft=1 decisions=32
+2026-12-20T04:52:01.762Z heartbeat elapsed=15022.9s remaining=7473.9s queueLeft=1 decisions=32
+2026-12-20T04:53:08.489Z heartbeat elapsed=15089.7s remaining=7407.1s queueLeft=1 decisions=32
+2026-12-20T04:54:15.213Z heartbeat elapsed=15156.4s remaining=7340.4s queueLeft=1 decisions=32
+2026-12-20T04:55:21.942Z heartbeat elapsed=15223.1s remaining=7273.7s queueLeft=1 decisions=32
+2026-12-20T04:56:28.632Z heartbeat elapsed=15289.8s remaining=7207.0s queueLeft=1 decisions=32
+2026-12-20T04:57:35.378Z heartbeat elapsed=15356.5s remaining=7140.2s queueLeft=1 decisions=32
+2026-12-20T04:58:42.051Z heartbeat elapsed=15423.2s remaining=7073.6s queueLeft=1 decisions=32
+2026-12-20T04:59:48.781Z heartbeat elapsed=15489.9s remaining=7006.8s queueLeft=1 decisions=32
+2026-12-20T05:00:55.525Z heartbeat elapsed=15556.7s remaining=6940.1s queueLeft=1 decisions=32
+2026-12-20T05:09:18.900Z pr opened for nightledger/AaKQ5C8KKCzg2T7bWs57
+2026-12-20T05:09:19.481Z cooldown 0m (reason: model call complete)
+2026-12-20T05:09:19.722Z verification: re-scan: 33 queued, 0 needs-human, 0 skipped
+2026-12-20T05:09:23.515Z retry issue AaKQ5C8EKCzg2T7bWs54 once
+2026-12-20T05:09:24.875Z retry issue AaKQ5C8OKCzg2T7bWs59 once
+2026-12-20T05:09:26.057Z retry issue AaKQ5C8PKCzg2T7bWs5- once
+2026-12-20T05:10:33.927Z heartbeat elapsed=16135.1s remaining=6361.7s queueLeft=0 decisions=36
+2026-12-20T05:11:40.659Z heartbeat elapsed=16201.8s remaining=6295.0s queueLeft=0 decisions=36
+2026-12-20T05:12:47.310Z heartbeat elapsed=16268.5s remaining=6228.3s queueLeft=0 decisions=36
+2026-12-20T05:13:54.000Z heartbeat elapsed=16335.2s remaining=6161.6s queueLeft=0 decisions=36
+2026-12-20T05:15:00.687Z heartbeat elapsed=16401.9s remaining=6094.9s queueLeft=0 decisions=36
+2026-12-20T05:16:07.375Z heartbeat elapsed=16468.5s remaining=6028.2s queueLeft=0 decisions=36
+2026-12-20T05:17:14.081Z heartbeat elapsed=16535.2s remaining=5961.5s queueLeft=0 decisions=36
+2026-12-20T05:18:20.762Z heartbeat elapsed=16601.9s remaining=5894.9s queueLeft=0 decisions=36
+2026-12-20T05:19:27.473Z heartbeat elapsed=16668.6s remaining=5828.1s queueLeft=0 decisions=36
+2026-12-20T05:20:34.171Z heartbeat elapsed=16735.3s remaining=5761.4s queueLeft=0 decisions=36
+2026-12-20T05:21:40.876Z heartbeat elapsed=16802.0s remaining=5694.7s queueLeft=0 decisions=36
+2026-12-20T05:22:47.584Z heartbeat elapsed=16868.8s remaining=5628.0s queueLeft=0 decisions=36
+2026-12-20T05:23:54.284Z heartbeat elapsed=16935.5s remaining=5561.3s queueLeft=0 decisions=36
+2026-12-20T05:25:01.005Z heartbeat elapsed=17002.2s remaining=5494.6s queueLeft=0 decisions=36
+2026-12-20T05:26:07.709Z heartbeat elapsed=17068.9s remaining=5427.9s queueLeft=0 decisions=36
+2026-12-20T05:27:14.436Z heartbeat elapsed=17135.6s remaining=5361.2s queueLeft=0 decisions=36
+2026-12-20T05:28:21.121Z heartbeat elapsed=17202.3s remaining=5294.5s queueLeft=0 decisions=36
+2026-12-20T05:29:27.805Z heartbeat elapsed=17269.0s remaining=5227.8s queueLeft=0 decisions=36
+2026-12-20T05:30:34.479Z heartbeat elapsed=17335.6s remaining=5161.1s queueLeft=0 decisions=36
+2026-12-20T05:31:41.201Z heartbeat elapsed=17402.4s remaining=5094.4s queueLeft=0 decisions=36
+2026-12-20T05:32:47.883Z heartbeat elapsed=17469.0s remaining=5027.7s queueLeft=0 decisions=36
+2026-12-20T05:33:54.602Z heartbeat elapsed=17535.8s remaining=4961.0s queueLeft=0 decisions=36
+2026-12-20T05:35:01.328Z heartbeat elapsed=17602.5s remaining=4894.3s queueLeft=0 decisions=36
+2026-12-20T05:36:08.054Z heartbeat elapsed=17669.2s remaining=4827.6s queueLeft=0 decisions=36
+2026-12-20T05:37:14.777Z heartbeat elapsed=17735.9s remaining=4760.8s queueLeft=0 decisions=36
+2026-12-20T05:38:21.504Z heartbeat elapsed=17802.7s remaining=4694.1s queueLeft=0 decisions=36
+2026-12-20T05:39:28.214Z heartbeat elapsed=17869.4s remaining=4627.4s queueLeft=0 decisions=36
+2026-12-20T05:40:34.937Z heartbeat elapsed=17936.1s remaining=4560.7s queueLeft=0 decisions=36
+2026-12-20T05:41:43.345Z heartbeat elapsed=18004.5s remaining=4492.3s queueLeft=0 decisions=36
+2026-12-20T05:42:48.344Z heartbeat elapsed=18069.5s remaining=4427.3s queueLeft=0 decisions=36
+2026-12-20T05:43:55.066Z heartbeat elapsed=18136.2s remaining=4360.6s queueLeft=0 decisions=36
+2026-12-20T05:45:01.732Z heartbeat elapsed=18202.9s remaining=4293.9s queueLeft=0 decisions=36
+2026-12-20T05:46:08.447Z heartbeat elapsed=18269.6s remaining=4227.2s queueLeft=0 decisions=36
+2026-12-20T05:47:15.150Z heartbeat elapsed=18336.3s remaining=4160.5s queueLeft=0 decisions=36
+2026-12-20T05:48:21.853Z heartbeat elapsed=18403.0s remaining=4093.8s queueLeft=0 decisions=36
+2026-12-20T05:49:28.555Z heartbeat elapsed=18469.7s remaining=4027.1s queueLeft=0 decisions=36
+2026-12-20T05:50:35.245Z heartbeat elapsed=18536.4s remaining=3960.4s queueLeft=0 decisions=36
+2026-12-20T05:51:41.937Z heartbeat elapsed=18603.1s remaining=3893.7s queueLeft=0 decisions=36
+2026-12-20T05:52:48.661Z heartbeat elapsed=18669.8s remaining=3827.0s queueLeft=0 decisions=36
+2026-12-20T05:53:55.384Z heartbeat elapsed=18736.5s remaining=3760.2s queueLeft=0 decisions=36
+2026-12-20T05:55:02.102Z heartbeat elapsed=18803.3s remaining=3693.5s queueLeft=0 decisions=36
+2026-12-20T05:56:08.796Z heartbeat elapsed=18870.0s remaining=3626.8s queueLeft=0 decisions=36
+2026-12-20T05:57:15.512Z heartbeat elapsed=18936.7s remaining=3560.1s queueLeft=0 decisions=36
+2026-12-20T05:58:22.238Z heartbeat elapsed=19003.4s remaining=3493.4s queueLeft=0 decisions=36
+2026-12-20T05:59:28.961Z heartbeat elapsed=19070.1s remaining=3426.7s queueLeft=0 decisions=36
+2026-12-20T06:00:35.676Z heartbeat elapsed=19136.8s remaining=3359.9s queueLeft=0 decisions=36
+2026-12-20T06:01:42.388Z heartbeat elapsed=19203.6s remaining=3293.2s queueLeft=0 decisions=36
+2026-12-20T06:02:49.109Z heartbeat elapsed=19270.3s remaining=3226.5s queueLeft=0 decisions=36
+2026-12-20T06:03:55.829Z heartbeat elapsed=19337.0s remaining=3159.8s queueLeft=0 decisions=36
+2026-12-20T06:05:02.504Z heartbeat elapsed=19403.7s remaining=3093.1s queueLeft=0 decisions=36
+2026-12-20T06:06:09.194Z heartbeat elapsed=19470.4s remaining=3026.4s queueLeft=0 decisions=36
+2026-12-20T06:07:15.867Z heartbeat elapsed=19537.0s remaining=2959.8s queueLeft=0 decisions=36
+2026-12-20T06:08:22.572Z heartbeat elapsed=19603.7s remaining=2893.0s queueLeft=0 decisions=36
+2026-12-20T06:09:29.254Z heartbeat elapsed=19670.4s remaining=2826.4s queueLeft=0 decisions=36
+2026-12-20T06:10:35.981Z heartbeat elapsed=19737.1s remaining=2759.6s queueLeft=0 decisions=36
+2026-12-20T06:11:42.708Z heartbeat elapsed=19803.9s remaining=2692.9s queueLeft=0 decisions=36
+2026-12-20T06:12:49.381Z heartbeat elapsed=19870.5s remaining=2626.2s queueLeft=0 decisions=36
+2026-12-20T06:13:56.062Z heartbeat elapsed=19937.2s remaining=2559.6s queueLeft=0 decisions=36
+2026-12-20T06:15:02.772Z heartbeat elapsed=20003.9s remaining=2492.8s queueLeft=0 decisions=36
+2026-12-20T06:16:09.466Z heartbeat elapsed=20070.6s remaining=2426.2s queueLeft=0 decisions=36
+2026-12-20T06:17:16.176Z heartbeat elapsed=20137.3s remaining=2359.4s queueLeft=0 decisions=36
+2026-12-20T06:18:22.898Z heartbeat elapsed=20204.1s remaining=2292.7s queueLeft=0 decisions=36
+2026-12-20T06:19:29.623Z heartbeat elapsed=20270.8s remaining=2226.0s queueLeft=0 decisions=36
+2026-12-20T06:20:36.350Z heartbeat elapsed=20337.5s remaining=2159.3s queueLeft=0 decisions=36
+2026-12-20T06:21:43.041Z heartbeat elapsed=20404.2s remaining=2092.6s queueLeft=0 decisions=36
+2026-12-20T06:22:49.760Z heartbeat elapsed=20470.9s remaining=2025.9s queueLeft=0 decisions=36
+2026-12-20T06:23:56.457Z heartbeat elapsed=20537.6s remaining=1959.2s queueLeft=0 decisions=36
+2026-12-20T06:25:03.184Z heartbeat elapsed=20604.3s remaining=1892.4s queueLeft=0 decisions=36
+2026-12-20T06:26:09.906Z heartbeat elapsed=20671.1s remaining=1825.7s queueLeft=0 decisions=36
+2026-12-20T06:27:16.594Z heartbeat elapsed=20737.8s remaining=1759.0s queueLeft=0 decisions=36
+2026-12-20T06:28:23.307Z heartbeat elapsed=20804.5s remaining=1692.3s queueLeft=0 decisions=36
+2026-12-20T06:29:30.033Z heartbeat elapsed=20871.2s remaining=1625.6s queueLeft=0 decisions=36
+2026-12-20T06:30:36.708Z heartbeat elapsed=20937.9s remaining=1558.9s queueLeft=0 decisions=36
+2026-12-20T06:31:43.423Z heartbeat elapsed=21004.6s remaining=1492.2s queueLeft=0 decisions=36
+2026-12-20T06:32:50.146Z heartbeat elapsed=21071.3s remaining=1425.5s queueLeft=0 decisions=36
+2026-12-20T06:33:57.522Z heartbeat elapsed=21138.7s remaining=1358.1s queueLeft=0 decisions=36
+2026-12-20T06:35:04.241Z heartbeat elapsed=21205.4s remaining=1291.4s queueLeft=0 decisions=36
+2026-12-20T06:36:10.967Z heartbeat elapsed=21272.1s remaining=1224.7s queueLeft=0 decisions=36
+2026-12-20T06:37:20.384Z heartbeat elapsed=21341.5s remaining=1155.2s queueLeft=0 decisions=36
+2026-12-20T06:38:27.114Z heartbeat elapsed=21408.3s remaining=1088.5s queueLeft=0 decisions=36
+2026-12-20T06:39:33.838Z heartbeat elapsed=21475.0s remaining=1021.8s queueLeft=0 decisions=36
+2026-12-20T06:40:40.567Z heartbeat elapsed=21541.7s remaining=955.0s queueLeft=0 decisions=36
+2026-12-20T06:41:47.264Z heartbeat elapsed=21608.4s remaining=888.4s queueLeft=0 decisions=36
+2026-12-20T06:42:53.980Z heartbeat elapsed=21675.1s remaining=821.6s queueLeft=0 decisions=36
+2026-12-20T06:44:00.708Z heartbeat elapsed=21741.9s remaining=754.9s queueLeft=0 decisions=36
+2026-12-20T06:45:07.391Z heartbeat elapsed=21808.6s remaining=688.2s queueLeft=0 decisions=36
+2026-12-20T06:46:14.100Z heartbeat elapsed=21875.3s remaining=621.5s queueLeft=0 decisions=36
+2026-12-20T06:47:20.806Z heartbeat elapsed=21942.0s remaining=554.8s queueLeft=0 decisions=36
+2026-12-20T06:48:27.494Z heartbeat elapsed=22008.7s remaining=488.1s queueLeft=0 decisions=36
+2026-12-20T06:49:34.222Z heartbeat elapsed=22075.4s remaining=421.4s queueLeft=0 decisions=36
+2026-12-20T06:50:40.950Z heartbeat elapsed=22142.1s remaining=354.7s queueLeft=0 decisions=36
+2026-12-20T06:51:47.656Z heartbeat elapsed=22208.8s remaining=288.0s queueLeft=0 decisions=36
+2026-12-20T06:52:54.378Z heartbeat elapsed=22275.5s remaining=221.2s queueLeft=0 decisions=36
+2026-12-20T06:54:01.107Z heartbeat elapsed=22342.3s remaining=154.5s queueLeft=0 decisions=36
+2026-12-20T06:55:07.820Z heartbeat elapsed=22409.0s remaining=87.8s queueLeft=0 decisions=36
+2026-12-20T06:56:14.542Z heartbeat elapsed=22475.7s remaining=21.1s queueLeft=0 decisions=36
+2026-12-20T06:56:35.633Z heartbeat elapsed=22496.8s remaining=-0.0s queueLeft=0 decisions=36
+2026-12-20T06:56:35.646Z night shift finished: 33 entries
